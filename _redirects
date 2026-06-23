@@ -1,0 +1,3 @@
+# Cloudflare Pages — przekierowania
+/login     /Login.html     301
+/register  /Register.html  301

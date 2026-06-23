@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test deploy — AmiQPlace</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0a0c12; color: #e8ecff; padding: 2rem; }
+    h1 { font-size: 1.25rem; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .ok { color: #6ee7a0; }
+    .bad { color: #f87171; }
+    code { font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Test wdrożenia Cloudflare Pages</h1>
+  <p>Jeśli coś jest na czerwono — plik nie wgrał się na serwer (brak w GitHub lub zły folder).</p>
+  <ul id="list"></ul>
+  <script>
+    (function () {
+      var files = [
+        "index.html",
+        "Login.html",
+        "Register.html",
+        "verify-email.html",
+        "auth-callback.html",
+        "auth-config.js",
+        "supabase-auth.js",
+        "auth.js",
+        "account.js",
+        "assets/amiqplace-logo.png",
+        "assets/favicon-48x48.png",
+        "AmiQPlace - Strona Główna.css"
+      ];
+      var list = document.getElementById("list");
+      files.forEach(function (path) {
+        var li = document.createElement("li");
+        li.textContent = "Sprawdzam " + path + "…";
+        list.appendChild(li);
+        fetch(path, { method: "HEAD", cache: "no-store" })
+          .then(function (res) {
+            li.innerHTML =
+              (res.ok ? '<span class="ok">OK</span> ' : '<span class="bad">BRAK ' + res.status + "</span> ") +
+              "<code>" + path + "</code>";
+          })
+          .catch(function () {
+            li.innerHTML = '<span class="bad">BŁĄD</span> <code>' + path + "</code>";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

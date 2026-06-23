@@ -1,0 +1,10 @@
+# Nie wgrywaj na Cloudflare Pages — psuje deploy (timeout / błąd builda)
+plugins/dropship-ai/backend/node_modules/
+plugins/dropship-ai/backend/.env
+.env
+.env.*
+
+# System
+.DS_Store
+Thumbs.db
+desktop.ini
